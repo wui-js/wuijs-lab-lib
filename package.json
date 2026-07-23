@@ -1,0 +1,38 @@
+{
+  "name": "@wui-js/lab",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "Sergio E. Belmar V. <wuijs.project@gmail.com>",
+  "description": "WUI/JS Lab - Experimental vanilla JavaScript/CSS UI components for the WUI/JS project.",
+  "keywords": [
+    "ui",
+    "components",
+    "vanilla",
+    "javascript",
+    "css",
+    "wui",
+    "frontend",
+    "library",
+    "lab",
+    "experimental"
+  ],
+  "homepage": "https://wuijs.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wui-js/wuijs-lab-lib.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wui-js/wuijs-lab-lib/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "avatarpicker/",
+    "http/"
+  ],
+  "scripts": {
+    "prepack": "rm README.md && cp NPM.md README.md && cp -r src/wui-js/lab/. .",
+    "postpack": "rm -f README.md && ln -s docs/README-en.md README.md && ls src/wui-js/lab/ | grep -v '^LICENSE$' | xargs rm -rf"
+  }
+}
