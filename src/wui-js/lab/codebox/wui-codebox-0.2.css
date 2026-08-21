@@ -1,0 +1,208 @@
+/*
+ * @file wui-codebox-0.2.css
+ * @version 0.2
+ * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
+ * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+ */
+
+button.wui-codebox-copy {
+	cursor: pointer;
+	display: block;
+	float: right;
+	position: relative;
+	z-index: 1;
+	width: 16px;
+	height: 16px;
+	border: none;
+	background-color: var(--wui-codebox-copyicon-color);
+	-webkit-mask-size: cover;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-image: var(--wui-codebox-copyicon-src);
+	mask-size: cover;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-image: var(--wui-codebox-copyicon-src);
+	padding: 0;
+}
+
+button.wui-codebox-copy.top-right {
+	margin-top: 16px;
+	margin-left: auto;
+	margin-right: 8px;
+	margin-bottom: -32px;
+	transform: translateY(-8px);
+}
+
+button.wui-codebox-copy.bottom-right {
+	margin-top: -32px;
+	margin-left: auto;
+	margin-right: 8px;
+	margin-bottom: 16px;
+	transform: translateY(-12px);
+}
+
+button.wui-codebox-copy.copied {
+	-webkit-mask-image: var(--wui-codebox-copiedicon-src);
+	mask-image: var(--wui-codebox-copiedicon-src);
+	background-color: var(--wui-codebox-copiedicon-color);
+}
+
+pre.wui-codebox {
+	position: relative;
+	width: 100%;
+	max-height: var(--wui-codebox-maxheight);
+	overflow: auto !important;
+	margin: 0;
+	-webkit-border-radius: var(--wui-codebox-borderradius);
+	-moz-border-radius: var(--wui-codebox-borderradius);
+	border-radius: var(--wui-codebox-borderradius);
+	padding: 10px 0 !important;
+	border: var(--wui-codebox-borderwidth) solid var(--wui-codebox-bordercolor);
+	background-color: var(--wui-codebox-bgcolor);
+	scrollbar-width: thin;
+	scrollbar-color: var(--wui-codebox-scroll-bgcolor-out) transparent;
+	line-height: 1.5;
+	font-family: "SourceCodePro", monospace;
+	font-size: 12px;
+	color: var(--wui-codebox-textcolor);
+}
+
+pre.wui-codebox::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+	background-color: transparent;
+}
+
+pre.wui-codebox::-webkit-scrollbar-thumb {
+	border-radius: 2px;
+	background-color: var(--wui-codebox-scroll-bgcolor-out);
+}
+
+pre.wui-codebox::-webkit-scrollbar-thumb:hover,
+pre.wui-codebox::-webkit-scrollbar-thumb:active {
+	background-color: var(--wui-codebox-scroll-bgcolor-over);
+}
+
+pre.wui-codebox::-webkit-scrollbar-track {
+	background-color: transparent;
+}
+
+pre.wui-codebox > .canvas {
+	display: inline-block;
+	min-width: 100%;
+}
+
+pre.wui-codebox > .canvas > .line {
+	display: block;
+	line-height: 1.6;
+	white-space: pre;
+	padding: 0px 10px;
+}
+
+pre.wui-codebox > .canvas > .line:hover {
+	background-color: rgb(from var(--wui-codebox-line-bgcolor-over) r g b / 50%);
+}
+
+pre.wui-codebox > .canvas > .line:hover > .ln,
+pre.wui-codebox > .canvas > .line:hover > .ln:hover {
+	background-color: rgb(from var(--wui-codebox-line-bgcolor-over) r g b / 10%);
+}
+
+pre.wui-codebox > .canvas > .line > * {
+	z-index: 1;
+}
+
+pre.wui-codebox > .canvas > .line > .ln {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	display: inline-block;
+	min-width: var(--wui-codebox-linenumber-width);
+	margin-right: 0.75em;
+	border-right: 1px solid var(--wui-codebox-linenumber-bordercolor);
+	padding-right: 0.75em;
+	text-align: right;
+	color: rgb(from var(--wui-codebox-linenumber-color) r g b / 50%);
+	background-color: var(--wui-codebox-bgcolor);
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+/* tokens colors */
+
+pre.wui-codebox > .canvas > .line > .tk-command {
+	color: var(--wui-codebox-token-command);
+	font-weight: bold;
+}
+
+pre.wui-codebox > .canvas > .line > .tk-comment {
+	color: var(--wui-codebox-token-comment);
+	font-style: italic;
+}
+
+pre.wui-codebox > .canvas > .line > .tk-string {
+	color: var(--wui-codebox-token-string);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-keyword {
+	color: var(--wui-codebox-token-keyword);
+	font-weight: bold;
+}
+
+pre.wui-codebox > .canvas > .line > .tk-number {
+	color: var(--wui-codebox-token-number);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-tag {
+	color: var(--wui-codebox-token-tag);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-attr {
+	color: var(--wui-codebox-token-attr);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-selector {
+	color: var(--wui-codebox-token-selector);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-property {
+	color: var(--wui-codebox-token-property);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-function {
+	color: var(--wui-codebox-token-function);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-operator {
+	color: var(--wui-codebox-token-operator);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-variable {
+	color: var(--wui-codebox-token-variable);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-constant {
+	color: var(--wui-codebox-token-constant);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-decorator {
+	color: var(--wui-codebox-token-decorator);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-type {
+	color: var(--wui-codebox-token-type);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-builtin {
+	color: var(--wui-codebox-token-builtin);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-color {
+	color: var(--wui-codebox-token-color);
+}
+
+pre.wui-codebox > .canvas > .line > .tk-regex {
+	color: var(--wui-codebox-token-regex);
+}

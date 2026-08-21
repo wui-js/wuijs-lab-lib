@@ -55,27 +55,6 @@ div.wui-avatarpicker > input[type="file"] {
 }
 
 div.wui-avatarpicker > input[type="range"] {
-	width: 100%;
-}
-
-div.wui-avatarpicker > .menu {
-	display: flex;
-	width: 180px;
-	align-items: center;
-	justify-content: center;
-	gap: 20px;
-}
-
-div.wui-avatarpicker > .menu > button {
-	width: 24px;
-	height: 24px;
-	border: 0;
-	background-color: var(--wui-avatarpicker-button-bgcolor-out);
-	mask-position: center;
-	mask-repeat: no-repeat;
-}
-
-div.wui-avatarpicker > input[type="range"] {
 	--range-shadow: 0 0 2px 0 rgba(0, 0, 0, .4);
 	--range-transition: background .2s ease-in-out;
 	width: 100%;
@@ -194,10 +173,27 @@ div.wui-avatarpicker > input[type="range"]::-ms-track {
 	appearance: none;
 }
 
+div.wui-avatarpicker > .menu {
+	display: flex;
+	width: 180px;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+}
+
+div.wui-avatarpicker > .menu > button {
+	width: 24px;
+	height: 24px;
+	border: 0;
+	background-color: var(--wui-avatarpicker-button-bgcolor-out);
+	mask-position: center;
+	mask-repeat: no-repeat;
+}
+
 div.wui-avatarpicker > .menu > button:hover {
 	background-color: var(--wui-avatarpicker-button-bgcolor-over);
 }
 
-div.wui-avatarpicker > .menu > button.disabled {
+div.wui-avatarpicker > .menu > button:disabled {
 	background-color: var(--wui-avatarpicker-button-bgcolor-disabled) !important;
 }

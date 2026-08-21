@@ -1,0 +1,274 @@
+/*
+ * @file wui-codebox-0.2.styles.css
+ * @version 0.2
+ * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
+ * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+ */
+
+pre.wui-codebox[data-style="default"] {
+	color-scheme: light dark;
+	--wui-codebox-token-command:   light-dark(#3e999f, #8abeb7);
+	--wui-codebox-token-comment:   light-dark(#8e908c, #969896);
+	--wui-codebox-token-string:    light-dark(#718c00, #b5bd68);
+	--wui-codebox-token-keyword:   light-dark(#8959a8, #b294bb);
+	--wui-codebox-token-number:    light-dark(#f5871f, #de935f);
+	--wui-codebox-token-tag:       light-dark(#c82829, #cc6666);
+	--wui-codebox-token-attr:      light-dark(#3e999f, #8abeb7);
+	--wui-codebox-token-selector:  light-dark(#8959a8, #b294bb);
+	--wui-codebox-token-property:  light-dark(#4271ae, #81a2be);
+	--wui-codebox-token-function:  light-dark(#eab700, #f0c674);
+	--wui-codebox-token-operator:  light-dark(#4d4d4c, #c5c8c6);
+	--wui-codebox-token-variable:  light-dark(#4271ae, #81a2be);
+	--wui-codebox-token-constant:  light-dark(#f5871f, #de935f);
+	--wui-codebox-token-decorator: light-dark(#f5871f, #de935f);
+	--wui-codebox-token-type:      light-dark(#3e999f, #8abeb7);
+	--wui-codebox-token-builtin:   light-dark(#3e999f, #8abeb7);
+	--wui-codebox-token-color:     light-dark(#4271ae, #81a2be);
+	--wui-codebox-token-regex:     light-dark(#3e999f, #8abeb7);
+}
+
+pre.wui-codebox[data-style="github"] {
+	color-scheme: light dark;
+	--wui-codebox-token-command:   light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-comment:   light-dark(#6a737d, #8b949e);
+	--wui-codebox-token-string:    light-dark(#032f62, #a5d6ff);
+	--wui-codebox-token-keyword:   light-dark(#d73a49, #ff7b72);
+	--wui-codebox-token-number:    light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-tag:       light-dark(#22863a, #7ee787);
+	--wui-codebox-token-attr:      light-dark(#6f42c1, #d2a8ff);
+	--wui-codebox-token-selector:  light-dark(#6f42c1, #d2a8ff);
+	--wui-codebox-token-property:  light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-function:  light-dark(#6f42c1, #d2a8ff);
+	--wui-codebox-token-operator:  light-dark(#24292e, #c9d1d9);
+	--wui-codebox-token-variable:  light-dark(#e36209, #ffa657);
+	--wui-codebox-token-constant:  light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-decorator: light-dark(#6f42c1, #d2a8ff);
+	--wui-codebox-token-type:      light-dark(#6f42c1, #d2a8ff);
+	--wui-codebox-token-builtin:   light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-color:     light-dark(#005cc5, #79c0ff);
+	--wui-codebox-token-regex:     light-dark(#032f62, #a5d6ff);
+}
+
+pre.wui-codebox[data-style="vscode"] {
+	color-scheme: light dark;
+	--wui-codebox-token-command:   light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-comment:   light-dark(#6e7781, #8b949e);
+	--wui-codebox-token-string:    light-dark(#0a3069, #a5d6ff);
+	--wui-codebox-token-keyword:   light-dark(#cf222e, #ff7b72);
+	--wui-codebox-token-number:    light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-tag:       light-dark(#116329, #7ee787);
+	--wui-codebox-token-attr:      light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-selector:  light-dark(#116329, #7ee787);
+	--wui-codebox-token-property:  light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-function:  light-dark(#8250df, #d2a8ff);
+	--wui-codebox-token-operator:  light-dark(#202020, #bbbebf);
+	--wui-codebox-token-variable:  light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-constant:  light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-decorator: light-dark(#953800, #ffa657);
+	--wui-codebox-token-type:      light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-builtin:   light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-color:     light-dark(#1f2328, #c9d1d9);
+	--wui-codebox-token-regex:     light-dark(#0a3069, #a5d6ff);
+}
+
+pre.wui-codebox[data-style="xcode"] {
+	color-scheme: light dark;
+	--wui-codebox-token-command:   light-dark(#3900a0, #67b7a4);
+	--wui-codebox-token-comment:   light-dark(#536579, #6c7986);
+	--wui-codebox-token-string:    light-dark(#d12f1b, #ff8170);
+	--wui-codebox-token-keyword:   light-dark(#9b2393, #fc5fa3);
+	--wui-codebox-token-number:    light-dark(#272ad8, #d9c97c);
+	--wui-codebox-token-tag:       light-dark(#c41a16, #ff8170);
+	--wui-codebox-token-attr:      light-dark(#836c28, #ffa14f);
+	--wui-codebox-token-selector:  light-dark(#9b2393, #fc5fa3);
+	--wui-codebox-token-property:  light-dark(#0b4f79, #5dd8ff);
+	--wui-codebox-token-function:  light-dark(#3900a0, #67b7a4);
+	--wui-codebox-token-operator:  light-dark(#000000, #dfdfe0);
+	--wui-codebox-token-variable:  light-dark(#3900a0, #dfdfe0);
+	--wui-codebox-token-constant:  light-dark(#272ad8, #d9c97c);
+	--wui-codebox-token-decorator: light-dark(#836c28, #ffa14f);
+	--wui-codebox-token-type:      light-dark(#0b4f79, #5dd8ff);
+	--wui-codebox-token-builtin:   light-dark(#0b4f79, #5dd8ff);
+	--wui-codebox-token-color:     light-dark(#272ad8, #d9c97c);
+	--wui-codebox-token-regex:     light-dark(#d12f1b, #ff8170);
+}
+
+/* light mode */
+
+body.light pre.wui-codebox[data-style="default"] {
+	color-scheme: light;
+	--wui-codebox-token-command:   #3e999f;
+	--wui-codebox-token-comment:   #8e908c;
+	--wui-codebox-token-string:    #718c00;
+	--wui-codebox-token-keyword:   #8959a8;
+	--wui-codebox-token-number:    #f5871f;
+	--wui-codebox-token-tag:       #c82829;
+	--wui-codebox-token-attr:      #3e999f;
+	--wui-codebox-token-selector:  #8959a8;
+	--wui-codebox-token-property:  #4271ae;
+	--wui-codebox-token-function:  #eab700;
+	--wui-codebox-token-operator:  #4d4d4c;
+	--wui-codebox-token-variable:  #4271ae;
+	--wui-codebox-token-constant:  #f5871f;
+	--wui-codebox-token-decorator: #f5871f;
+	--wui-codebox-token-type:      #3e999f;
+	--wui-codebox-token-builtin:   #3e999f;
+	--wui-codebox-token-color:     #4271ae;
+	--wui-codebox-token-regex:     #3e999f;
+}
+
+body.light pre.wui-codebox[data-style="github"] {
+	color-scheme: light;
+	--wui-codebox-token-command:   #005cc5;
+	--wui-codebox-token-comment:   #6a737d;
+	--wui-codebox-token-string:    #032f62;
+	--wui-codebox-token-keyword:   #d73a49;
+	--wui-codebox-token-number:    #005cc5;
+	--wui-codebox-token-tag:       #22863a;
+	--wui-codebox-token-attr:      #6f42c1;
+	--wui-codebox-token-selector:  #6f42c1;
+	--wui-codebox-token-property:  #005cc5;
+	--wui-codebox-token-function:  #6f42c1;
+	--wui-codebox-token-operator:  #24292e;
+	--wui-codebox-token-variable:  #e36209;
+	--wui-codebox-token-constant:  #005cc5;
+	--wui-codebox-token-decorator: #6f42c1;
+	--wui-codebox-token-type:      #6f42c1;
+	--wui-codebox-token-builtin:   #005cc5;
+	--wui-codebox-token-color:     #005cc5;
+	--wui-codebox-token-regex:     #032f62;
+}
+
+body.light pre.wui-codebox[data-style="vscode"] {
+	color-scheme: light;
+	--wui-codebox-token-command:   #1f2328;
+	--wui-codebox-token-comment:   #6e7781;
+	--wui-codebox-token-string:    #0a3069;
+	--wui-codebox-token-keyword:   #cf222e;
+	--wui-codebox-token-number:    #1f2328;
+	--wui-codebox-token-tag:       #116329;
+	--wui-codebox-token-attr:      #1f2328;
+	--wui-codebox-token-selector:  #116329;
+	--wui-codebox-token-property:  #1f2328;
+	--wui-codebox-token-function:  #8250df;
+	--wui-codebox-token-operator:  #202020;
+	--wui-codebox-token-variable:  #1f2328;
+	--wui-codebox-token-constant:  #1f2328;
+	--wui-codebox-token-decorator: #953800;
+	--wui-codebox-token-type:      #1f2328;
+	--wui-codebox-token-builtin:   #1f2328;
+	--wui-codebox-token-color:     #1f2328;
+	--wui-codebox-token-regex:     #0a3069;
+}
+
+body.light pre.wui-codebox[data-style="xcode"] {
+	color-scheme: light;
+	--wui-codebox-token-command:   #3900a0;
+	--wui-codebox-token-comment:   #536579;
+	--wui-codebox-token-string:    #d12f1b;
+	--wui-codebox-token-keyword:   #9b2393;
+	--wui-codebox-token-number:    #272ad8;
+	--wui-codebox-token-tag:       #c41a16;
+	--wui-codebox-token-attr:      #836c28;
+	--wui-codebox-token-selector:  #9b2393;
+	--wui-codebox-token-property:  #0b4f79;
+	--wui-codebox-token-function:  #3900a0;
+	--wui-codebox-token-operator:  #000000;
+	--wui-codebox-token-variable:  #3900a0;
+	--wui-codebox-token-constant:  #272ad8;
+	--wui-codebox-token-decorator: #836c28;
+	--wui-codebox-token-type:      #0b4f79;
+	--wui-codebox-token-builtin:   #0b4f79;
+	--wui-codebox-token-color:     #272ad8;
+	--wui-codebox-token-regex:     #d12f1b;
+}
+
+/* dark mode */
+
+body.dark pre.wui-codebox[data-style="default"] {
+	color-scheme: dark;
+	--wui-codebox-token-command:   #8abeb7;
+	--wui-codebox-token-comment:   #969896;
+	--wui-codebox-token-string:    #b5bd68;
+	--wui-codebox-token-keyword:   #b294bb;
+	--wui-codebox-token-number:    #de935f;
+	--wui-codebox-token-tag:       #cc6666;
+	--wui-codebox-token-attr:      #8abeb7;
+	--wui-codebox-token-selector:  #b294bb;
+	--wui-codebox-token-property:  #81a2be;
+	--wui-codebox-token-function:  #f0c674;
+	--wui-codebox-token-operator:  #c5c8c6;
+	--wui-codebox-token-variable:  #81a2be;
+	--wui-codebox-token-constant:  #de935f;
+	--wui-codebox-token-decorator: #de935f;
+	--wui-codebox-token-type:      #8abeb7;
+	--wui-codebox-token-builtin:   #8abeb7;
+	--wui-codebox-token-color:     #81a2be;
+	--wui-codebox-token-regex:     #8abeb7;
+}
+
+body.dark pre.wui-codebox[data-style="github"] {
+	color-scheme: dark;
+	--wui-codebox-token-command:   #79c0ff;
+	--wui-codebox-token-comment:   #8b949e;
+	--wui-codebox-token-string:    #a5d6ff;
+	--wui-codebox-token-keyword:   #ff7b72;
+	--wui-codebox-token-number:    #79c0ff;
+	--wui-codebox-token-tag:       #7ee787;
+	--wui-codebox-token-attr:      #d2a8ff;
+	--wui-codebox-token-selector:  #d2a8ff;
+	--wui-codebox-token-property:  #79c0ff;
+	--wui-codebox-token-function:  #d2a8ff;
+	--wui-codebox-token-operator:  #c9d1d9;
+	--wui-codebox-token-variable:  #ffa657;
+	--wui-codebox-token-constant:  #79c0ff;
+	--wui-codebox-token-decorator: #d2a8ff;
+	--wui-codebox-token-type:      #d2a8ff;
+	--wui-codebox-token-builtin:   #79c0ff;
+	--wui-codebox-token-color:     #79c0ff;
+	--wui-codebox-token-regex:     #a5d6ff;
+}
+
+body.dark pre.wui-codebox[data-style="vscode"] {
+	color-scheme: dark;
+	--wui-codebox-token-command:   #c9d1d9;
+	--wui-codebox-token-comment:   #8b949e;
+	--wui-codebox-token-string:    #a5d6ff;
+	--wui-codebox-token-keyword:   #ff7b72;
+	--wui-codebox-token-number:    #c9d1d9;
+	--wui-codebox-token-tag:       #7ee787;
+	--wui-codebox-token-attr:      #c9d1d9;
+	--wui-codebox-token-selector:  #7ee787;
+	--wui-codebox-token-property:  #c9d1d9;
+	--wui-codebox-token-function:  #d2a8ff;
+	--wui-codebox-token-operator:  #bbbebf;
+	--wui-codebox-token-variable:  #c9d1d9;
+	--wui-codebox-token-constant:  #c9d1d9;
+	--wui-codebox-token-decorator: #ffa657;
+	--wui-codebox-token-type:      #c9d1d9;
+	--wui-codebox-token-builtin:   #c9d1d9;
+	--wui-codebox-token-color:     #c9d1d9;
+	--wui-codebox-token-regex:     #a5d6ff;
+}
+
+body.dark pre.wui-codebox[data-style="xcode"] {
+	color-scheme: dark;
+	--wui-codebox-token-command:   #67b7a4;
+	--wui-codebox-token-comment:   #6c7986;
+	--wui-codebox-token-string:    #ff8170;
+	--wui-codebox-token-keyword:   #fc5fa3;
+	--wui-codebox-token-number:    #d9c97c;
+	--wui-codebox-token-tag:       #ff8170;
+	--wui-codebox-token-attr:      #ffa14f;
+	--wui-codebox-token-selector:  #fc5fa3;
+	--wui-codebox-token-property:  #5dd8ff;
+	--wui-codebox-token-function:  #67b7a4;
+	--wui-codebox-token-operator:  #dfdfe0;
+	--wui-codebox-token-variable:  #dfdfe0;
+	--wui-codebox-token-constant:  #d9c97c;
+	--wui-codebox-token-decorator: #ffa14f;
+	--wui-codebox-token-type:      #5dd8ff;
+	--wui-codebox-token-builtin:   #5dd8ff;
+	--wui-codebox-token-color:     #d9c97c;
+	--wui-codebox-token-regex:     #ff8170;
+}

@@ -7,6 +7,14 @@
 
 # Change Log
 
+## [v0.2.0] - 2026-07-23
+
+Features:
+
+1. Moved `tree`, `codebox` and `markdown` from `wuijs-webdocs`
+   (`src/docs/html/libraries/wui-js/lab/`) into `@wui-js/lab`, with full documentation added to
+   `docs/README-en.md` / `docs/README-es.md`.
+
 ## [v0.1.0] - 2026-07-23
 
 Features:

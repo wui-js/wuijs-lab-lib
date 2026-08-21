@@ -1,6 +1,6 @@
 {
   "name": "@wui-js/lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
   "author": "Sergio E. Belmar V. <wuijs.project@gmail.com>",
   "description": "WUI/JS Lab - Experimental vanilla JavaScript/CSS UI components for the WUI/JS project.",
@@ -29,7 +29,10 @@
   },
   "files": [
     "avatarpicker/",
-    "http/"
+    "codebox/",
+    "http/",
+    "markdown/",
+    "tree/"
   ],
   "scripts": {
     "prepack": "rm README.md && cp NPM.md README.md && cp -r src/wui-js/lab/. .",

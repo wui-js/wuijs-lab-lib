@@ -17,6 +17,7 @@ class WUIAvatarpicker {
 		params: {},
 		minImageSize: 180,
 		maxFileSize: 10485760,
+		enabled: true,
 		onRequirePermission: null,
 		onInvalid: null,
 		onLoad: null
@@ -88,6 +89,10 @@ class WUIAvatarpicker {
 		return this.#properties.maxFileSize;
 	}
 
+	get enabled() {
+		return this.#properties.enabled;
+	}
+
 	get onRequirePermission() {
 		return this.#properties.onRequirePermission;
 	}
@@ -140,6 +145,18 @@ class WUIAvatarpicker {
 	set maxFileSize(value) {
 		if (typeof (value) === "number") {
 			this.#properties.maxFileSize = value;
+		}
+	}
+
+	set enabled(value) {
+		if (typeof (value) === "boolean") {
+			const { inputFile, inputRange, importButton, clearButton } = this.#htmlElements;
+			this.#properties.enabled = value;
+			if (inputFile instanceof HTMLInputElement) { inputFile.disabled = !value; }
+			if (inputRange instanceof HTMLInputElement) { inputRange.disabled = !value; }
+			if (importButton instanceof HTMLButtonElement) { importButton.disabled = !value; }
+			if (clearButton instanceof HTMLButtonElement) { clearButton.disabled = !value; }
+			this.#setStyle();
 		}
 	}
 
@@ -237,6 +254,19 @@ class WUIAvatarpicker {
 		return src !== "" && !src.match(/^(none|url\(\))$/) ? src : "url(\"data:image/svg+xml," + WUIAvatarpicker.#icons[name] + "\")";
 	}
 
+	#setStyle() {
+		const htmlElement = this.#htmlElement;
+		const { inputFile } = this.#htmlElements;
+		if (htmlElement instanceof HTMLDivElement) {
+			const disabled = inputFile.disabled;
+			if (disabled) {
+				htmlElement.classList.add("disabled");
+			} else {
+				htmlElement.classList.remove("disabled");
+			}
+		}
+	}
+
 	init() {
 		const htmlElement = this.#htmlElement;
 		const { preview, image, inputFile, inputRange, importButton, clearButton } = this.#htmlElements;
@@ -260,6 +290,11 @@ class WUIAvatarpicker {
 					reader.readAsDataURL(file);
 				}
 			});
+			if (!this.enabled) {
+				inputFile.setAttribute("disabled", "true");
+			} else {
+				inputFile.removeAttribute("disabled");
+			}
 			["touchstart", "mousedown"].forEach(type => {
 				preview.addEventListener(type, (event) => {
 					if (!this.#drag) {
@@ -332,7 +367,6 @@ class WUIAvatarpicker {
 					inputRange.step = 2 * min < 100 ? parseInt(10 * 2 * min / 100) / 10 : 1;
 					inputRange.value = scale;
 					inputRange.enabled = true;
-					clearButton.classList.remove("disabled");
 					clearButton.disabled = false;
 					$this.params = Object.assign({}, $this.params, { top, left, width, height, scale: Number(scale) });
 					if (typeof $this.onLoad === "function") {
@@ -358,11 +392,12 @@ class WUIAvatarpicker {
 			});
 			clearButton.style.maskImage = this.#getSRCIcon("button-clear");
 			clearButton.addEventListener("click", () => {
-				if (!clearButton.classList.contains("disabled")) {
+				if (!clearButton.disabled) {
 					this.clear();
 				}
 			});
 			this.#load();
+			this.#setStyle();
 		}
 	}
 
@@ -370,7 +405,6 @@ class WUIAvatarpicker {
 		const { image, inputRange, clearButton } = this.#htmlElements;
 		if (image instanceof HTMLImageElement && inputRange instanceof HTMLInputElement && clearButton instanceof HTMLButtonElement) {
 			inputRange.enabled = false;
-			clearButton.classList.add("disabled");
 			clearButton.disabled = true;
 			image.src = this.source;
 		}
@@ -417,7 +451,6 @@ class WUIAvatarpicker {
 			image.classList.add("hidden");
 			inputRange.value = (inputRange.max + inputRange.min) / 2;
 			inputRange.enabled = false;
-			clearButton.classList.add("disabled");
 			clearButton.disabled = true;
 		}
 	}

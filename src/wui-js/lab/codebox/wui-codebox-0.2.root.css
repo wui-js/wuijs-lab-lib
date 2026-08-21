@@ -1,0 +1,28 @@
+/*
+ * @file wui-codebox-0.2.root.css
+ * @version 0.2
+ * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
+ * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+ */
+
+:root {
+
+	/* wui-codebox (lab) */
+
+	--wui-codebox-maxheight: 50vh;
+	--wui-codebox-borderwidth: 1px;
+	--wui-codebox-borderradius: 5px;
+	--wui-codebox-bordercolor: #d5dce3;
+	--wui-codebox-bgcolor: #f6f6f6;
+	--wui-codebox-scroll-bgcolor-out: rgb(from #353a40 r g b / 40%);
+	--wui-codebox-scroll-bgcolor-over: rgb(from #353a40 r g b / 70%);
+	--wui-codebox-copyicon-src: none;
+	--wui-codebox-copyicon-color: #b5bbc1;
+	--wui-codebox-copiedicon-src: none;
+	--wui-codebox-copiedicon-color: #b5bbc1;
+	--wui-codebox-line-bgcolor-over: #d5dce3;
+	--wui-codebox-linenumber-width: 52px;
+	--wui-codebox-linenumber-color: #444;
+	--wui-codebox-linenumber-bordercolor: #d5dce3;
+	--wui-codebox-textcolor: #2d3a47;
+}
