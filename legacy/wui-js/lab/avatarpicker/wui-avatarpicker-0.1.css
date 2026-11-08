@@ -1,6 +1,6 @@
 /*
 @file wui-avatarpicker-0.1.css
-@class WUIAvatarPicker
+@class WUIAvatarpicker
 @version 0.1
 @author Sergio E. Belmar V. (wuijs.project@gmail.com)
 @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
@@ -15,20 +15,17 @@ div.wui-avatarpicker {
 div.wui-avatarpicker > .preview,
 div.wui-avatarpicker > .preview > img {
 	-webkit-touch-callout: none;
-	-webkit-user-select: none;
-	-khtml-user-select: none;
-	-moz-user-select: none;
 	user-select: none;
 }
 
 div.wui-avatarpicker > .preview {
-	display: flex;
 	position: relative;
+	display: flex;
 	width: 180px;
 	height: 180px;
-	overflow: hidden;
 	border-radius: 10px;
 	background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='slategrey' style='opacity:.2;'><rect x='0' y='0' width='5' height='5'/><rect x='5' y='5' width='5' height='5'/></svg>");
+	overflow: hidden;
 }
 
 div.wui-avatarpicker > .preview::after {
@@ -42,12 +39,12 @@ div.wui-avatarpicker > .preview::after {
 }
 
 div.wui-avatarpicker > .preview > img {
-	cursor: move;
 	position: absolute;
 	top: 0;
 	left: 0;
 	min-width: 100%;
 	min-height: 100%;
+	cursor: move;
 }
 
 div.wui-avatarpicker > input[type="file"] {
@@ -80,7 +77,6 @@ div.wui-avatarpicker > input[type="range"]:focus-within {
 	background-color: var(--wui-avatarpicker-range-trackbar-bgcolor-focus);
 }
 
-div.wui-avatarpicker > input[type="range"]:disabled,
 div.wui-avatarpicker > input[type="range"]:disabled {
 	border-color: var(--wui-avatarpicker-range-trackbar-bordercolor-disabled) !important;
 	background-color: var(--wui-avatarpicker-range-trackbar-bgcolor-disabled) !important;
@@ -89,8 +85,8 @@ div.wui-avatarpicker > input[type="range"]:disabled {
 div.wui-avatarpicker > input[type="range"]::-webkit-slider-thumb {
 	width: var(--wui-avatarpicker-range-thumb-size);
 	height: var(--wui-avatarpicker-range-thumb-size);
-	border-radius: 50%;
 	box-shadow: var(--range-shadow);
+	border-radius: 50%;
 	appearance: none;
 	transition: var(--range-transition);
 }
@@ -98,8 +94,8 @@ div.wui-avatarpicker > input[type="range"]::-webkit-slider-thumb {
 div.wui-avatarpicker > input[type="range"]::-moz-range-thumb {
 	width: var(--wui-avatarpicker-range-thumb-size);
 	height: var(--wui-avatarpicker-range-thumb-size);
-	border-radius: 50%;
 	box-shadow: var(--range-shadow);
+	border-radius: 50%;
 	appearance: none;
 	transition: var(--range-transition);
 }
@@ -107,8 +103,8 @@ div.wui-avatarpicker > input[type="range"]::-moz-range-thumb {
 div.wui-avatarpicker > input[type="range"]::-ms-thumb {
 	width: var(--wui-avatarpicker-range-thumb-size);
 	height: var(--wui-avatarpicker-range-thumb-size);
-	border-radius: 50%;
 	box-shadow: var(--range-shadow);
+	border-radius: 50%;
 	appearance: none;
 	transition: var(--range-transition);
 }
@@ -153,23 +149,23 @@ div.wui-avatarpicker > input[type="range"]:not(:enabled)::-ms-thumb {
 }
 
 div.wui-avatarpicker > input[type="range"]::-webkit-slider-runnable-track {
+	box-shadow: none;
 	border: none;
 	background: transparent;
-	box-shadow: none;
 	appearance: none;
 }
 
 div.wui-avatarpicker > input[type="range"]::-moz-range-track {
+	box-shadow: none;
 	border: none;
 	background: transparent;
-	box-shadow: none;
 	appearance: none;
 }
 
 div.wui-avatarpicker > input[type="range"]::-ms-track {
+	box-shadow: none;
 	border: none;
 	background: transparent;
-	box-shadow: none;
 	appearance: none;
 }
 

@@ -33,11 +33,11 @@ class WUIHttp {
 	}
 
 	#isJsonObject(object) {
-		return (typeof object === "object" && object !== null && !Array.isArray(object));
+		return (typeof (object) === "object" && object !== null && !Array.isArray(object));
 	}
 
 	#isJsonContent(content) {
-		if (typeof content !== "string" || content.trim() === "") {
+		if (typeof (content) !== "string" || content.trim() === "") {
 			return false;
 		}
 		try {
@@ -172,7 +172,15 @@ class WUIHttp {
 				}
 			};
 			xhr.onerror = () => reject(xhr.status);
-			if (typeof options.onProgress === "function") {
+			xhr.onabort = () => reject("abort");
+			if (options.signal instanceof AbortSignal) {
+				if (options.signal.aborted) {
+					reject("abort");
+					return;
+				}
+				options.signal.addEventListener("abort", () => xhr.abort(), { once: true });
+			}
+			if (typeof (options.onProgress) === "function") {
 				xhr.onprogress = (event) => {
 					const progress = (event.lengthComputable && event.total > 0) ? event.loaded / event.total : null;
 					options.onProgress({
@@ -194,6 +202,9 @@ class WUIHttp {
 		const body = this.#prepareBody(options);
 		const responseType = this.#prepareResponseType(options);
 		const fetchOptions = { method, headers };
+		if (options.signal instanceof AbortSignal) {
+			fetchOptions.signal = options.signal;
+		}
 		if (method !== "GET" && method !== "HEAD" && body) {
 			fetchOptions.body = body;
 		}

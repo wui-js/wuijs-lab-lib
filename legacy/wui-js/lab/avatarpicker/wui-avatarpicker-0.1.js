@@ -58,7 +58,7 @@ class WUIAvatarpicker {
 		this.#dragLeft = null;
 		this.#dragMinTop = null;
 		this.#dragMinLeft = null;
-		this.#initHTML();
+		this.#initHtml();
 	}
 
 	get selector() {
@@ -106,13 +106,13 @@ class WUIAvatarpicker {
 	}
 
 	set selector(value) {
-		if (typeof value === "string" && value !== "") {
+		if (typeof (value) === "string" && value !== "") {
 			this.#properties.selector = value;
 		}
 	}
 
 	set name(value) {
-		if (typeof value === "string" && value !== "") {
+		if (typeof (value) === "string" && value !== "") {
 			this.#properties.name = value;
 		}
 	}
@@ -124,7 +124,7 @@ class WUIAvatarpicker {
 	}
 
 	set source(value) {
-		if (typeof value === "string") {
+		if (typeof (value) === "string") {
 			this.#properties.source = value;
 			this.#load();
 		}
@@ -178,7 +178,7 @@ class WUIAvatarpicker {
 		}
 	}
 
-	#loadHTML() {
+	#loadHtml() {
 		const sel = this.#properties.selector;
 		this.#htmlElement = document.querySelector(sel);
 		this.#htmlElements = {
@@ -192,12 +192,13 @@ class WUIAvatarpicker {
 		};
 	}
 
-	#buildHTML() {
-		if (this.#htmlElement instanceof HTMLDivElement) {
+	#buildHtml() {
+		const htmlElement = this.#htmlElement;
+		if (htmlElement instanceof HTMLDivElement) {
 			if (!this.#htmlElements.preview) {
 				this.#htmlElements.preview = document.createElement("div");
 				this.#htmlElements.preview.className = "preview";
-				this.#htmlElement.appendChild(this.#htmlElements.preview);
+				htmlElement.appendChild(this.#htmlElements.preview);
 			}
 			if (!this.#htmlElements.image) {
 				this.#htmlElements.image = document.createElement("img");
@@ -206,17 +207,17 @@ class WUIAvatarpicker {
 			if (!this.#htmlElements.inputFile) {
 				this.#htmlElements.inputFile = document.createElement("input");
 				this.#htmlElements.inputFile.type = "file";
-				this.#htmlElement.appendChild(this.#htmlElements.inputFile);
+				htmlElement.appendChild(this.#htmlElements.inputFile);
 			}
 			if (!this.#htmlElements.inputRange) {
 				this.#htmlElements.inputRange = document.createElement("input");
 				this.#htmlElements.inputRange.type = "range";
-				this.#htmlElement.appendChild(this.#htmlElements.inputRange);
+				htmlElement.appendChild(this.#htmlElements.inputRange);
 			}
 			if (!this.#htmlElements.premenuview) {
 				this.#htmlElements.menu = document.createElement("div");
 				this.#htmlElements.menu.className = "menu";
-				this.#htmlElement.appendChild(this.#htmlElements.menu);
+				htmlElement.appendChild(this.#htmlElements.menu);
 			}
 			if (!this.#htmlElements.importButton) {
 				this.#htmlElements.importButton = document.createElement("button");
@@ -231,9 +232,9 @@ class WUIAvatarpicker {
 		}
 	}
 
-	#initHTML() {
-		this.#loadHTML();
-		this.#buildHTML();
+	#initHtml() {
+		this.#loadHtml();
+		this.#buildHtml();
 	}
 
 	getElement() {
@@ -248,7 +249,7 @@ class WUIAvatarpicker {
 		return this.#htmlElements.inputRange;
 	}
 
-	#getSRCIcon(name) {
+	#getSrcIcon(name) {
 		const element = this.#htmlElement || document.documentElement;
 		const src = getComputedStyle(element).getPropertyValue("--wui-avatarpicker-" + name + "icon-src");
 		return src !== "" && !src.match(/^(none|url\(\))$/) ? src : "url(\"data:image/svg+xml," + WUIAvatarpicker.#icons[name] + "\")";
@@ -279,7 +280,7 @@ class WUIAvatarpicker {
 					const reader = new FileReader();
 					if (file.size > this.maxFileSize) {
 						this.clear();
-						if (typeof this.onInvalid === "function") {
+						if (typeof (this.onInvalid) === "function") {
 							this.onInvalid("fileSize", file.size, this.maxFileSize);
 						}
 					} else {
@@ -346,7 +347,7 @@ class WUIAvatarpicker {
 				inputRange.enabled = true;
 				if (image.naturalWidth < 180 || image.naturalHeight < 180) {
 					$this.clear();
-					if (typeof $this.onInvalid === "function") {
+					if (typeof ($this.onInvalid) === "function") {
 						$this.onInvalid("imageSize", `${image.naturalWidth}x${image.naturalHeight}`, `${$this.minImageSize}x${$this.minImageSize}`);
 					}
 				} else {
@@ -369,7 +370,7 @@ class WUIAvatarpicker {
 					inputRange.enabled = true;
 					clearButton.disabled = false;
 					$this.params = Object.assign({}, $this.params, { top, left, width, height, scale: Number(scale) });
-					if (typeof $this.onLoad === "function") {
+					if (typeof ($this.onLoad) === "function") {
 						$this.onLoad(image);
 					}
 				}
@@ -380,9 +381,9 @@ class WUIAvatarpicker {
 			inputRange.addEventListener("input", (event) => {
 				this.scale(event.target.value);
 			});
-			importButton.style.maskImage = this.#getSRCIcon("button-import");
+			importButton.style.maskImage = this.#getSrcIcon("button-import");
 			importButton.addEventListener("click", () => {
-				if (typeof this.onRequirePermission === "function") {
+				if (typeof (this.onRequirePermission) === "function") {
 					this.onRequirePermission(() => {
 						this.explore();
 					});
@@ -390,7 +391,7 @@ class WUIAvatarpicker {
 					this.explore();
 				}
 			});
-			clearButton.style.maskImage = this.#getSRCIcon("button-clear");
+			clearButton.style.maskImage = this.#getSrcIcon("button-clear");
 			clearButton.addEventListener("click", () => {
 				if (!clearButton.disabled) {
 					this.clear();

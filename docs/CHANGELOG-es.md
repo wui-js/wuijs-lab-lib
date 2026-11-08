@@ -7,6 +7,23 @@
 
 # Registro de Cambios
 
+## [v0.3.0] - 2026-11-07
+
+Novedades:
+
+1. Se gradúa `WUIAvatarpicker` `0.1` hacia `wuijs-main-lib` (v0.16.1); se elimina de `@wui-js/lab`.
+2. Se gradúa `WUIHttp` `0.1` hacia `wuijs-main-lib` (v0.16.1); se elimina de `@wui-js/lab`.
+3. Se actualizó versión clase `WUICodebox` a `0.3`.
+	- Se agregaron la variable CSS `--wui-codebox-textsize` y los valores por defecto de `--wui-codebox-token-*` en `wui-codebox-0.3.root.css`, y el estilo `data-style="theme"`, que hereda los colores de resaltado de la página (WUIPluginBodyTheme).
+4. Se actualizó versión clase `WUIMarkdown` a `0.3`.
+	- Se agregaron las variables CSS `--wui-markdown-code-textsize` y `--wui-markdown-codebox-textsize`, y `--wui-markdown-iframe-bgcolor` se aplica como fondo de los `<iframe>`.
+5. Se actualizó versión clase `WUITree` a `0.3`.
+	- Se agregó la variable CSS `--wui-tree-node-textsize`.
+	- Se renombraron las variables CSS `--wui-tree-node-horizpadding` y `--wui-tree-node-vertpadding` a `--wui-tree-node-horizontalpadding` y `--wui-tree-node-verticalpadding`.
+6. Se gradúa `WUITree` `0.3` hacia `wuijs-main-lib` (v0.17.0); se elimina de `@wui-js/lab`.
+7. Se gradúa `WUICodebox` `0.3` hacia `wuijs-main-lib` (v0.17.0); se elimina de `@wui-js/lab`.
+8. Se gradúa `WUIMarkdown` `0.3` hacia `wuijs-main-lib` (v0.17.0); se elimina de `@wui-js/lab`.
+
 ## [v0.2.0] - 2026-07-23
 
 Novedades:
