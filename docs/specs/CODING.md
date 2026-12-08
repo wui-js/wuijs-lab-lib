@@ -1,7 +1,7 @@
 # CODING
 
 Coding rules of `wuijs-lab-lib`. The universal specs are copies of `wuijs-specs-lib`, kept with their versioned file
-names in `docs/specs/` and `docs/specs/coding/` and never edited here (`specs-0.1.md` §6). A change to a universal spec
+names in `docs/specs/` and `docs/specs/coding/` and never edited here (`specs-0.2.md` §6). A change to a universal spec
 goes to `wuijs-specs-lib` first and reaches this library as a new version.
 
 ## Scope
@@ -9,13 +9,13 @@ goes to `wuijs-specs-lib` first and reaches this library as a new version.
 The specs apply to:
 
 - `docs/`, `NPM.md`: documentation.
-- `src/wui-js/lab/`: classes in development. It is empty today; when a class is added, this file enables `js-0.1.md`,
-  `js-components-0.1.md`, `css-0.1.md` and `css-components-0.1.md` for it.
+- `src/wui-js/lab/`: classes in development. It is empty today; when a class is added, this file enables `js-0.2.md`,
+  `js-components-0.2.md`, `css-0.2.md` and `css-components-0.2.md` for it.
 
 Excluded:
 
 - `legacy/`: archived versions, never edited.
-- `docs/specs/specs-0.1.md` and `docs/specs/coding/`: copies of the universal specs, validated in their source library.
+- `docs/specs/specs-0.2.md` and `docs/specs/coding/`: copies of the universal specs, validated in their source library.
 - Files ignored by git (`.claude/`, `CLAUDE.md`, `MEMORY.md`, `NOTES.md`, `__pycache__/`), except `NPM.md`.
 - Files whose format a tool defines: `package.json`, `.gitignore`, `.npmignore`.
 - `imgs/`: logos.
@@ -24,12 +24,12 @@ Excluded:
 
 | Spec               | Version | Applies to          |
 | ------------------ | ------- | ------------------- |
-| `specs-0.1.md`     | `0.1`   | every file in scope |
+| `specs-0.2.md`     | `0.2`   | every file in scope |
 | `coding/md-0.1.md` | `0.1`   | the documentation   |
 
 ## Verification
 
-Validation follows `specs-0.1.md` §7: read this file and every enabled spec, run every command of the `Verification`
+Validation follows `specs-0.2.md` §7: read this file and every enabled spec, run every command of the `Verification`
 section of each spec with `{scope}` replaced by the value below, then go through its `Manual review`, and report a table
 of spec, rule and status.
 
@@ -39,7 +39,7 @@ of spec, rule and status.
 
 ## Transversal rules
 
-`specs-0.1.md` §8 applies to every language: a comment only labels, with one line; it never explains. The rules of this
+`specs-0.2.md` §8 applies to every language: a comment only labels, with one line; it never explains. The rules of this
 library that apply to every language:
 
 - A class graduates from this library to its target library with the `wuijs-add-lab-class` workspace skill, which
@@ -49,7 +49,7 @@ library that apply to every language:
 
 ## Explanations
 
-The reasons behind non-obvious decisions (specs-0.1.md §8) live in the class documentation (`docs/classes/<name>/`) and
+The reasons behind non-obvious decisions (specs-0.2.md §8) live in the class documentation (`docs/classes/<name>/`) and
 in the CHANGELOG entry of the change, never in code comments. This library has no codemap.
 
 ## Project specs

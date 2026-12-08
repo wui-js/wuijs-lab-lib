@@ -16,7 +16,7 @@
 | **Library name**     | `wuijs-lab-lib` |
 | **Library version**  | `0.3.0` ([Change Log](https://github.com/wui-js/wuijs-lab-lib/blob/main/docs/CHANGELOG-en.md)) |
 | **NPM package**      | `@wui-js/lab` ([npm](https://www.npmjs.com/package/@wui-js/lab)) |
-| **Document version** | `0.3.0.20261107.0` |
+| **Document version** | `0.3.0.20261208.0` |
 | **License**          | `Apache License 2.0` |
 | **Author**           | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repository**       | [https://github.com/wui-js/wuijs-lab-lib](https://github.com/wui-js/wuijs-lab-lib) |
